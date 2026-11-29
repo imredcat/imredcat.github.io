@@ -1,164 +1,460 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SurfSound — 웹 오디오 녹음 &amp; MP3 편집기</title>
-  <link rel="icon" type="image/png" href="./icon.png" />
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 60%);
-      color: #f8fafc;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 32px 20px;
-    }
-    .wrap {
-      width: 100%;
-      max-width: 820px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-    .hero {
-      background: rgba(30, 41, 59, 0.85);
-      border: 1px solid #334155;
-      border-radius: 18px;
-      padding: 36px 32px;
-      text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-    }
-    .hero-icon {
-      width: 96px;
-      height: 96px;
-      margin-bottom: 14px;
-      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
-    }
-    .hero h1 {
-      font-size: 40px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .hero h1 span { color: #38bdf8; }
-    .hero p {
-      margin-top: 12px;
-      color: #cbd5e1;
-      font-size: 16px;
-      line-height: 1.6;
-    }
-    .version-badge {
-      display: inline-block;
-      margin-top: 14px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: #0f172a;
-      border: 1px solid #334155;
-      color: #38bdf8;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 14px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .card h2 {
-      font-size: 20px;
-      font-weight: 700;
-    }
-    .card p {
-      font-size: 14px;
-      color: #94a3b8;
-      line-height: 1.5;
-      flex: 1;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 44px;
-      padding: 0 18px;
-      border-radius: 10px;
-      background: #2563eb;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .btn:hover { background: #1d4ed8; }
-    .btn-secondary {
-      background: #0f172a;
-      border: 1px solid #475569;
-      color: #e2e8f0;
-      height: 38px;
-      font-size: 13px;
-    }
-    .btn-secondary:hover { background: #334155; }
-    .meta {
-      font-size: 12px;
-      color: #64748b;
-    }
-    .footer {
-      text-align: center;
-      font-size: 13px;
-      color: #64748b;
-    }
-  </style>
-</head>
-<body>
-  <main class="wrap">
-    <section class="hero">
-      <img class="hero-icon" src="./icon.png" alt="SurfSound" />
-      <h1>Surf<span>Sound</span></h1>
-      <p>
-        웹 서핑 중 재생되는 소리를 바로 녹음하고, 파형을 보며 앞뒤를 자른 뒤 MP3로 저장하세요.
-      </p>
-      <span class="version-badge">최신 버전 v0.1.0</span>
-    </section>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- MANDATORY: Declare support for both light and dark themes -->
+    <meta name="color-scheme" content="light dark" />
+    <title>SurfSound v0.1.1 — 다운로드</title>
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <style>
+      :root {
+        --bg-page-light: #f6f7f9;
+        --bg-page-dark: #0f141c;
+        --bg-card-light: #ffffff;
+        --bg-card-dark: #161d27;
+        --bg-subtle-light: #eef2f6;
+        --bg-subtle-dark: #1e2734;
+        --text-primary-light: #161b22;
+        --text-primary-dark: #eef2f7;
+        --text-secondary-light: #525d6b;
+        --text-secondary-dark: #9aa7b8;
+        --border-light: #dde3ea;
+        --border-dark: #273244;
+        --accent-light: #2563eb;
+        --accent-dark: #60a5fa;
+        --accent-hover-light: #1d4ed8;
+        --accent-hover-dark: #3b82f6;
+        --accent-text-light: #ffffff;
+        --accent-text-dark: #0b111a;
+        --badge-bg-light: #e8f0fe;
+        --badge-bg-dark: #1b2f4b;
+        --badge-text-light: #1e40af;
+        --badge-text-dark: #93c5fd;
+        --code-bg-light: #f1f4f8;
+        --code-bg-dark: #0b1017;
 
-    <section class="cards">
-      <div class="card">
-        <h2>macOS (Apple Silicon)</h2>
-        <p>
-          macOS 14.2 이상 지원. SurfSound 브라우저 소리만 격리 녹음(Core Audio Process Tap) 및 내장 MP3 편집기를 제공합니다.
+        --bg-page: var(--bg-page-light);
+        --bg-card: var(--bg-card-light);
+        --bg-subtle: var(--bg-subtle-light);
+        --text-primary: var(--text-primary-light);
+        --text-secondary: var(--text-secondary-light);
+        --border-color: var(--border-light);
+        --accent: var(--accent-light);
+        --accent-hover: var(--accent-hover-light);
+        --accent-text: var(--accent-text-light);
+        --badge-bg: var(--badge-bg-light);
+        --badge-text: var(--badge-text-light);
+        --code-bg: var(--code-bg-light);
+
+        /* MANDATORY: Apply color-scheme to :root for viewport-wide theming */
+        color-scheme: light dark;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-page: var(--bg-page-dark);
+          --bg-card: var(--bg-card-dark);
+          --bg-subtle: var(--bg-subtle-dark);
+          --text-primary: var(--text-primary-dark);
+          --text-secondary: var(--text-secondary-dark);
+          --border-color: var(--border-dark);
+          --accent: var(--accent-dark);
+          --accent-hover: var(--accent-hover-dark);
+          --accent-text: var(--accent-text-dark);
+          --badge-bg: var(--badge-bg-dark);
+          --badge-text: var(--badge-text-dark);
+          --code-bg: var(--code-bg-dark);
+        }
+      }
+
+      @supports (color: light-dark(white, black)) {
+        :root {
+          --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
+          --bg-card: light-dark(var(--bg-card-light), var(--bg-card-dark));
+          --bg-subtle: light-dark(var(--bg-subtle-light), var(--bg-subtle-dark));
+          --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+          --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+          --border-color: light-dark(var(--border-light), var(--border-dark));
+          --accent: light-dark(var(--accent-light), var(--accent-dark));
+          --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
+          --accent-text: light-dark(var(--accent-text-light), var(--accent-text-dark));
+          --badge-bg: light-dark(var(--badge-bg-light), var(--badge-bg-dark));
+          --badge-text: light-dark(var(--badge-text-light), var(--badge-text-dark));
+          --code-bg: light-dark(var(--code-bg-light), var(--code-bg-dark));
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
+          "Segoe UI", Roboto, sans-serif;
+        background-color: var(--bg-page);
+        color: var(--text-primary);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .page {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 48px 20px 64px;
+      }
+
+      .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 36px;
+      }
+
+      .hero-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 18px;
+        margin-bottom: 16px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+      }
+
+      .hero-title {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 750;
+        letter-spacing: -0.02em;
+      }
+
+      .hero-subtitle {
+        margin: 6px 0 14px;
+        font-size: 16px;
+        color: var(--text-secondary);
+      }
+
+      .version-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background-color: var(--badge-bg);
+        color: var(--badge-text);
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .download-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+
+      .card {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        padding: 20px;
+      }
+
+      .download-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .platform-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .platform-name {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      .tag {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background-color: var(--bg-subtle);
+        color: var(--text-secondary);
+      }
+
+      .tag.primary {
+        background-color: var(--badge-bg);
+        color: var(--badge-text);
+      }
+
+      .platform-meta {
+        margin: 6px 0 0;
+        font-size: 13px;
+        color: var(--text-secondary);
+      }
+
+      .file-name {
+        display: block;
+        margin-top: 8px;
+        font-size: 12px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        color: var(--text-secondary);
+        word-break: break-all;
+      }
+
+      .download-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 10px 14px;
+        border-radius: 9px;
+        background-color: var(--accent);
+        color: var(--accent-text);
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 0.15s ease, transform 0.1s ease;
+      }
+
+      .download-btn:hover {
+        background-color: var(--accent-hover);
+      }
+
+      .download-btn:active {
+        transform: translateY(1px);
+      }
+
+      .section-card {
+        margin-top: 16px;
+      }
+
+      .section-title {
+        margin: 0 0 12px;
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      .install-cmd-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background-color: var(--code-bg);
+        border: 1px solid var(--border-color);
+        margin-top: 10px;
+      }
+
+      .install-cmd-text {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 12.5px;
+        color: var(--text-primary);
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      .copy-btn {
+        flex-shrink: 0;
+        padding: 6px 12px;
+        border-radius: 7px;
+        border: 1px solid var(--border-color);
+        background-color: var(--bg-card);
+        color: var(--text-primary);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+      }
+
+      .copy-btn:hover {
+        background-color: var(--bg-subtle);
+      }
+
+      .helper-note {
+        margin: 10px 0 0;
+        font-size: 13px;
+        color: var(--text-secondary);
+      }
+
+      .changelog-list,
+      .guide-list {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 14px;
+        color: var(--text-secondary);
+      }
+
+      .changelog-list li + li,
+      .guide-list li + li {
+        margin-top: 8px;
+      }
+
+      .changelog-list strong,
+      .guide-list strong {
+        color: var(--text-primary);
+      }
+
+      code {
+        padding: 2px 6px;
+        border-radius: 5px;
+        background-color: var(--code-bg);
+        border: 1px solid var(--border-color);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 12.5px;
+        color: var(--text-primary);
+      }
+
+      .footer {
+        margin-top: 32px;
+        text-align: center;
+        font-size: 12.5px;
+        color: var(--text-secondary);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <img
+          class="hero-icon"
+          src="./icon.png"
+          width="80"
+          height="80"
+          alt="SurfSound 로고"
+        />
+        <h1 class="hero-title">SurfSound</h1>
+        <p class="hero-subtitle">웹 서핑 중 오디오 녹음 &amp; MP3 편집 데스크톱 앱</p>
+        <span class="version-badge">v0.1.1 · 2026-11-30</span>
+      </header>
+
+      <section class="download-grid" aria-label="설치파일 다운로드">
+        <article class="card download-card">
+          <div>
+            <div class="platform-row">
+              <h2 class="platform-name">macOS</h2>
+              <span class="tag primary">Apple Silicon</span>
+            </div>
+            <p class="platform-meta">M1~M4 (aarch64) · DMG 설치 이미지 · 4.2 MiB</p>
+            <span class="file-name">SurfSound-macOS-arm64.dmg</span>
+          </div>
+          <a
+            class="download-btn"
+            href="./downloads/SurfSound-macOS-arm64.dmg"
+            download="SurfSound-macOS-arm64.dmg"
+          >
+            macOS 다운로드 (.dmg)
+          </a>
+        </article>
+
+        <article class="card download-card">
+          <div>
+            <div class="platform-row">
+              <h2 class="platform-name">Windows</h2>
+              <span class="tag primary">권장</span>
+            </div>
+            <p class="platform-meta">64-bit (x64) · EXE 설치파일 · 3.4 MiB</p>
+            <span class="file-name">SurfSound-Windows-x64-Setup.exe</span>
+          </div>
+          <a
+            class="download-btn"
+            href="./downloads/SurfSound-Windows-x64-Setup.exe"
+            download="SurfSound-Windows-x64-Setup.exe"
+          >
+            Windows 다운로드 (.exe)
+          </a>
+        </article>
+
+        <article class="card download-card">
+          <div>
+            <div class="platform-row">
+              <h2 class="platform-name">Windows (포터블)</h2>
+              <span class="tag">x64 ZIP</span>
+            </div>
+            <p class="platform-meta">64-bit (x64) · 무설치 압축 파일 · 1.5 MiB</p>
+            <span class="file-name">SurfSound-Windows-x64.zip</span>
+          </div>
+          <a
+            class="download-btn"
+            href="./downloads/SurfSound-Windows-x64.zip"
+            download="SurfSound-Windows-x64.zip"
+          >
+            Windows 다운로드 (.zip)
+          </a>
+        </article>
+      </section>
+
+      <section class="card section-card">
+        <div class="platform-row">
+          <h2 class="section-title" style="margin: 0">macOS 원클릭 자동 설치 / 업그레이드 (권장)</h2>
+          <span class="tag primary">Gatekeeper 손상 경고 방지</span>
+        </div>
+        <p class="helper-note">
+          Apple 공증 없는 개인 빌드이므로 브라우저로 <code>.dmg</code>를 내려받아 설치하면 macOS에서 <strong>"손상되었기 때문에 열 수 없습니다"</strong> 경고가 표시될 수 있습니다. 아래 터미널 명령을 실행하면 최신 버전 다운로드, <code>/Applications/SurfSound.app</code> 교체, 격리 속성(<code>com.apple.quarantine</code>) 제거까지 한 번에 완료됩니다.
         </p>
-        <a class="btn" href="./downloads/SurfSound-macOS-arm64.dmg" download>
-          SurfSound-macOS-arm64.dmg 다운로드
-        </a>
-        <div class="meta">SurfSound-macOS-arm64.dmg · 1.8 MB</div>
-      </div>
+        <div class="install-cmd-box">
+          <code class="install-cmd-text" id="mac-install-cmd">curl -fsSL https://imredcat.github.io/surfsound/install.sh | bash</code>
+          <button type="button" class="copy-btn" id="copy-install-cmd">복사</button>
+        </div>
+      </section>
 
-      <div class="card">
-        <h2>Windows (64-bit)</h2>
-        <p>
-          Windows 10 / 11 지원. WASAPI Loopback 오디오 녹음, 자동 녹음준비/종료준비 및 MP3 편집기를 제공합니다.
-        </p>
-        <a class="btn" href="./downloads/SurfSound-Windows-x64-Setup.exe" download>
-          SurfSound-Windows-x64-Setup.exe 다운로드
-        </a>
-        <a class="btn btn-secondary" href="./downloads/SurfSound-Windows-x64.zip" download>
-          포터블 버전 (.zip) 다운로드 (1.0 MB)
-        </a>
-        <div class="meta">SurfSound-Windows-x64-Setup.exe · 2.7 MB</div>
-      </div>
-    </section>
+      <section class="card section-card">
+        <h2 class="section-title">v0.1.1 주요 변경 사항</h2>
+        <ul class="changelog-list">
+          <li>
+            <strong>SurfSound 앱 아이콘 적용</strong>: macOS(<code>.app</code>/<code>.dmg</code>), Windows(<code>.exe</code>/설치파일), 첫 화면 및 다운로드 페이지에 파도와 음파를 형상화한 전용 아이콘을 적용했습니다.
+          </li>
+          <li>
+            <strong>브라우저 전용 오디오 격리 녹음 &amp; 자동 녹음/종료</strong>: macOS Core Audio Process Tap으로 SurfSound 브라우저 소리만 녹음하며, <strong>녹음준비</strong>(소리 감지 시작) 및 <strong>종료준비</strong>(1.5초 무음 시 자동 종료)를 지원합니다.
+          </li>
+          <li>
+            <strong>내장 오디오 편집기 &amp; MP3 저장</strong>: 파형 확인, 재생/구간 재생, 앞뒤 자르기(Trim), 페이드 인/아웃, 볼륨 조절 후 192kbps MP3로 저장할 수 있습니다.
+          </li>
+        </ul>
+      </section>
 
-    <footer class="footer">
-      SurfSound v0.1.0 · macOS &amp; Windows 데스크톱 앱
-    </footer>
-  </main>
-</body>
+      <section class="card section-card">
+        <h2 class="section-title">설치 안내</h2>
+        <ul class="guide-list">
+          <li>
+            <strong>macOS (권장: 터미널 자동 설치)</strong>: 위 <code>curl -fsSL https://imredcat.github.io/surfsound/install.sh | bash</code> 명령어를 실행하면 손상 경고 없이 바로 설치/업그레이드됩니다.
+          </li>
+          <li>
+            <strong>macOS (DMG 직접 설치 시)</strong>: 내려받은 <code>.dmg</code>를 열어 <code>SurfSound.app</code>을 <code>Applications</code> 폴더로 복사한 뒤, 실행 시 손상 경고가 뜨면 터미널에서 <code>xattr -cr /Applications/SurfSound.app</code>을 한 번 실행해 주세요.
+          </li>
+          <li>
+            <strong>Windows</strong>: <code>.exe</code> 설치파일을 실행하거나 <code>.zip</code> 압축을 풀어 실행하세요. SmartScreen 안내가 뜨면 <code>추가 정보 → 실행</code>을 선택하면 됩니다.
+          </li>
+        </ul>
+      </section>
+
+      <footer class="footer">
+        SurfSound Desktop · Rust + Wry + WebView
+      </footer>
+    </main>
+    <script>
+      (function () {
+        var btn = document.getElementById("copy-install-cmd");
+        var cmd = document.getElementById("mac-install-cmd");
+        if (!btn || !cmd) return;
+        btn.addEventListener("click", function () {
+          navigator.clipboard.writeText(cmd.textContent || "").then(function () {
+            btn.textContent = "복사됨!";
+            setTimeout(function () {
+              btn.textContent = "복사";
+            }, 1800);
+          });
+        });
+      })();
+    </script>
+  </body>
 </html>
