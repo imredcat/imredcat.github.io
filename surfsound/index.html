@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SurfSound — 웹 오디오 녹음 &amp; MP3 편집기</title>
+  <link rel="icon" type="image/png" href="./icon.png" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -30,6 +31,12 @@
       padding: 36px 32px;
       text-align: center;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .hero-icon {
+      width: 96px;
+      height: 96px;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
     }
     .hero h1 {
       font-size: 40px;
@@ -114,6 +121,7 @@
 <body>
   <main class="wrap">
     <section class="hero">
+      <img class="hero-icon" src="./icon.png" alt="SurfSound" />
       <h1>Surf<span>Sound</span></h1>
       <p>
         웹 서핑 중 재생되는 소리를 바로 녹음하고, 파형을 보며 앞뒤를 자른 뒤 MP3로 저장하세요.
