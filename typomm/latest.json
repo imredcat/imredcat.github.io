@@ -1,0 +1,23 @@
+{
+  "version": "0.2.29",
+  "notes": "Typomm v0.2.29 Release",
+  "pub_date": "2026-12-04T18:42:34Z",
+  "platforms": {
+    "darwin-aarch64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUZVp2dVFWNmd5K0M4K0U0c2lXNDJTUUd4TjJWQitXZDF0YXZzdCtWa2VqQVg3NkwxTzdrNDVQWUhEZjJLWXNvVVRjVyswTWlqdjlOdW9nbzRXWFVVVXo2SUF6SkljeUFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDA5NzU0CWZpbGU6VHlwb21tLmFwcC50YXIuZ3oJdmVyc2lvbjowLjIuMjkKSXRuaG9EWXFzczI5cjUyWmVBV0JYbUxPSEhEVUoxdE84V3VBSUZkNm9LcFdUR3VmMnVlUlFjeC9LUk55L21sNitqZXJWVlRoZDJxMHBFZHhWZkZLQnc9PQo=",
+      "url": "https://imredcat.github.io/typomm/downloads/Typomm_aarch64.app.tar.gz"
+    },
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUZVp2dVFWNmd5K0tScjFwbmJEVGFjU1NBSkVobXVMYk5KN3JWSUU5bGFNeFEyWlNNUkpwWkhiRkFkOUZyYW56N1ZvdEVZb2hmYys4OW84U0V0L1dPc2R0anZFYkZLMFFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDA5MjA2CWZpbGU6VHlwb21tXzAuMi4yOV94NjRfZW4tVVMubXNpCXZlcnNpb246MC4yLjI5CkJURWVKYTlQOFlIRTRFK0lIOEM2VDhaN0dJTFpQaU9UZVFrOHVQN2h1M2xUeE5FV3FTNE8yTWxTSG9kb3FlYmNYSEdNQmVTbm12blpxNFQ3U2tIUENBPT0K",
+      "url": "https://imredcat.github.io/typomm/downloads/Typomm_0.2.29_x64_en-US.msi"
+    },
+    "windows-x86_64-msi": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUZVp2dVFWNmd5K0tScjFwbmJEVGFjU1NBSkVobXVMYk5KN3JWSUU5bGFNeFEyWlNNUkpwWkhiRkFkOUZyYW56N1ZvdEVZb2hmYys4OW84U0V0L1dPc2R0anZFYkZLMFFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDA5MjA2CWZpbGU6VHlwb21tXzAuMi4yOV94NjRfZW4tVVMubXNpCXZlcnNpb246MC4yLjI5CkJURWVKYTlQOFlIRTRFK0lIOEM2VDhaN0dJTFpQaU9UZVFrOHVQN2h1M2xUeE5FV3FTNE8yTWxTSG9kb3FlYmNYSEdNQmVTbm12blpxNFQ3U2tIUENBPT0K",
+      "url": "https://imredcat.github.io/typomm/downloads/Typomm_0.2.29_x64_en-US.msi"
+    },
+    "windows-x86_64-nsis": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUZVp2dVFWNmd5K0QycHk0KzQ1dzY1c20yVi9IM3E5QTJYcHdBNFdaOVJUUDJTNmhDOXYyUUZoUXMwazAwd2RpcUFGN3VLU1dlVC9mSHRJaDRlK2xnTEI3a2c0S0ZJSlFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDA5MjA2CWZpbGU6VHlwb21tXzAuMi4yOV94NjQtc2V0dXAuZXhlCXZlcnNpb246MC4yLjI5ClVEZWdsQUNGWUppb0JwNE9YTXFmckNXRElsSGVEdmdsakZFSUdYazc3c2RUV2JuUzBMZUJmaWxrT29Mc2dvWTlOTDJSTkVZeUJaWHVNUy95ZmtFdkNnPT0K",
+      "url": "https://imredcat.github.io/typomm/downloads/Typomm_0.2.29_x64-setup.exe"
+    }
+  }
+}
